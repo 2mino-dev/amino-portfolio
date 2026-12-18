@@ -7,6 +7,14 @@
   font-display: swap;
 }
 
+#guestbooks___guestbook-messages-container,
+.guestbook-message,
+.guestbook-message blockquote {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+}
+
 @theme {
   --font-custom: "Lovelt", Georgia, serif;
   --color-bg: #1b1714;

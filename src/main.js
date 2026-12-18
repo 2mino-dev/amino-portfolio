@@ -3,15 +3,22 @@ import "./style.css";
 // muisc thingy look meeh but it work
 const audio = document.getElementById("bgm");
 const btn = document.getElementById("play");
+const select = document.getElementById("tracks");
 
 btn.addEventListener("click", () => {
   if (audio.paused) {
     audio.play();
-    btn.textContent = "music off";
+    btn.textContent = "music off |";
   } else {
     audio.pause();
-    btn.textContent = "music on";
+    btn.textContent = "music on |";
   }
+});
+
+select.addEventListener("change", () => {
+  const wasPlaying = !audio.paused;
+  audio.src = select.value;
+  if (wasPlaying) audio.play();
 });
 
 // counter thing
@@ -36,7 +43,7 @@ enter.addEventListener("click", () => {
   body.classList.remove("overflow-hidden");
 
   audio.play();
-  btn.textContent = "music off";
+  btn.textContent = "music off |";
   enter.classList.add("opacity-0");
   setTimeout(() => enter.remove(), 500);
 });
@@ -64,7 +71,7 @@ lanyard({
     const user = data.discord_user;
 
     const user2 = {
-      banner: "d7f0c9c61152a9f20b5ca46965f401de",
+      banner: "e30828ed1c1f579f3aae5ebc63654a79", //banner hash thing :)
     };
 
     banner.style.backgroundImage = `url(https://cdn.discordapp.com/banners/${user.id}/${user2.banner}.webp?size=1024)`;
