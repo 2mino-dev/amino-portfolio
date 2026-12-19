@@ -25,19 +25,26 @@ select.addEventListener("change", () => {
     event.preventDefault();
   });
 
+// counter thing (some of it is ai made cuz before if you refresh everytime counted as a vist and that mean bad soo i found way with localStorage and cros i think so yep ) :(
+const linkthing = "https://counter.aminolab.space/@amino?theme=booru-jaypee&padding=4&offset=0&align=top&scale=1.1&pixelated=1&darkmode=auto";
+const DAY = 86400000;
+const el = document.getElementById("counter");
 
-// counter thing
-
-// const counter = new window.Counter({ workspace: "amino-portfolio" });
-// counter
-//   .up("amino-counter")
-//   .then((result) => {
-//     document.getElementById("counter").textContent = result.data.up_count;
-//   })
-//   .catch((err) => {
-//     console.error(err);
-//     document.getElementById("counter").textContent = "idk"; // maybe cuz ip block thing or something else like that not sure
-//   });
+async function load() {
+  let src = localStorage.getItem("counter_img");
+  if (!src || Date.now() - localStorage.getItem("counter_at") > DAY) {
+    const blob = await (await fetch(linkthing)).blob();
+    src = await new Promise((r) => {
+      const f = new FileReader();4
+      f.onload = () => r(f.result);
+      f.readAsDataURL(blob);
+    });
+    localStorage.setItem("counter_img", src);
+    localStorage.setItem("counter_at", Date.now());
+  }
+  el.innerHTML = `<img class="h-9 w-auto sm:h-15" src="${src}" alt="vist thing">`;
+}
+load();
 
 // enter thing
 const enter = document.getElementById("enter");
