@@ -21,17 +21,23 @@ select.addEventListener("change", () => {
   if (wasPlaying) audio.play();
 });
 
-// counter thing
-const counter = new window.Counter({ workspace: "amino-portfolio" });
-counter
-  .up("amino-counter")
-  .then((result) => {
-    document.getElementById("counter").textContent = result.data.up_count;
-  })
-  .catch((err) => {
-    console.error(err);
-    document.getElementById("counter").textContent = "idk"; // maybe cuz ip block thing or something else like that not sure
+  document.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
   });
+
+
+// counter thing
+
+// const counter = new window.Counter({ workspace: "amino-portfolio" });
+// counter
+//   .up("amino-counter")
+//   .then((result) => {
+//     document.getElementById("counter").textContent = result.data.up_count;
+//   })
+//   .catch((err) => {
+//     console.error(err);
+//     document.getElementById("counter").textContent = "idk"; // maybe cuz ip block thing or something else like that not sure
+//   });
 
 // enter thing
 const enter = document.getElementById("enter");
