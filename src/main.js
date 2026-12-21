@@ -1,5 +1,19 @@
 import "./style.css";
 
+// console thingy
+console.log(
+  "%c" + String.raw`
+ ______     __    __     __     __   __     ______    
+/\  __ \   /\ "-./  \   /\ \   /\ "-.\ \   /\  __ \
+\ \  __ \  \ \ \-./\ \  \ \ \  \ \ \-.  \  \ \ \/\ \  
+ \ \_\ \_\  \ \_\ \ \_\  \ \_\  \ \_\\"\_\  \ \_____\ 
+  \/_/\/_/   \/_/  \/_/   \/_/   \/_/ \/_/   \/_____/                                                   
+`,
+  "color: #998f63; font: bold 14px monospace;"
+);
+console.log("%c if see this umm thank you i think :)", "color: #aaa; font: 11px monospace;");
+console.log("%c oh also can you please leave me a comment :3", "color: #aaa; font: 11px monospace;");
+
 // muisc thingy look meeh but it work
 const audio = document.getElementById("bgm");
 const btn = document.getElementById("play");
@@ -42,7 +56,7 @@ async function load() {
     localStorage.setItem("counter_img", src);
     localStorage.setItem("counter_at", Date.now());
   }
-  el.innerHTML = `<img class="h-9 w-auto sm:h-15" src="${src}" alt="vist thing">`;
+  el.innerHTML = `<img class="h-15 w-auto sm:h-15" src="${src}" alt="vist thing">`;
 }
 load();
 
